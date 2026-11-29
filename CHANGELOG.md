@@ -18,6 +18,12 @@
 
 - Only report the Logstash sink endpoint as invalid when the configured URI cannot be parsed.
 
+### Removed
+
+- Remove the unused `IdentitySeed` (dead code with hard-coded default credentials); the first admin is now created by `BootstrapAdminService`.
+
 ### Added
 
+- Add `BootstrapAdminService`: on startup, create the first admin from the `BootstrapAdmin` configuration section (password from a Secret) when no user has the `Admin` role; idempotent, never overwrites passwords and never logs them.
+- Add `tests/Flex.Auth.UnitTests` (xUnit) covering the bootstrap admin behavior.
 - Add project-local Codex skill lock for `code-changelog` and ignore synced skill artifacts.

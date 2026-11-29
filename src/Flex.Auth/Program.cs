@@ -1,4 +1,5 @@
 ﻿using Flex.Auth.Extensions;
+using Flex.Auth.Services;
 using Flex.Infrastructures.Logging;
 using Serilog;
 
@@ -17,6 +18,17 @@ try
 
     var app = builder.Build();
     app.UseInfrastructure();
+
+    // Admin đầu tiên từ cấu hình BootstrapAdmin; lỗi chỉ được log, dịch vụ vẫn khởi động để phục vụ đăng nhập.
+    try
+    {
+        await using var scope = app.Services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<BootstrapAdminService>().EnsureAdminAsync();
+    }
+    catch (Exception ex)
+    {
+        Log.Error(ex, "BootstrapAdmin failed: {Message}", ex.Message);
+    }
 
     app.Run();
 }

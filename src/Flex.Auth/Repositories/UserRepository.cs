@@ -38,6 +38,39 @@ namespace Flex.Auth.Repositories
             return user.Id;
         }
 
+        public async Task<bool> AnyInRoleAsync(string roleName, CancellationToken ct = default)
+        {
+            var normalizedRoleName = roleName.ToUpperInvariant();
+            var exists = await (
+                from ur in _context.UserRoles.AsNoTracking()
+                join r in _context.Roles.AsNoTracking() on ur.RoleId equals r.Id
+                where r.NormalizedName == normalizedRoleName
+                select ur.UserId).AnyAsync(ct);
+
+            return exists;
+        }
+
+        public async Task<long?> CreateInRoleAsync(User user, string roleName, CancellationToken ct = default)
+        {
+            var normalizedRoleName = roleName.ToUpperInvariant();
+            var role = await _context.Roles.AsNoTracking()
+                .FirstOrDefaultAsync(r => r.NormalizedName == normalizedRoleName, ct);
+            if (role is null)
+            {
+                return null;
+            }
+
+            // Một transaction để lỗi giữa chừng không để lại người dùng không có vai trò.
+            await using var transaction = await _context.Database.BeginTransactionAsync(ct);
+            await _context.Users.AddAsync(user, ct);
+            await _context.SaveChangesAsync(ct);
+            await _context.UserRoles.AddAsync(new UserRole { UserId = user.Id, RoleId = role.Id }, ct);
+            await _context.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
+
+            return user.Id;
+        }
+
         public async Task<IEnumerable<User>> GetAllAsync(CancellationToken ct = default)
         {
             return await _context.Users

@@ -96,6 +96,7 @@ Main configuration sections:
 | `RabbitMQ` | RabbitMQ publisher settings and exchange name used by the outbox publisher |
 | `RabbitMQConsumer` | RabbitMQ consumer settings, used when inbox/consumer infrastructure is enabled |
 | `Elastic` | Serilog sink settings for Elasticsearch/OpenSearch; can be disabled with `Enabled=false` |
+| `BootstrapAdmin` | First admin created at startup by `BootstrapAdminService`: `UserName`, `Email`, `Password`. Skipped when `Password` is empty or when any user already has the `Admin` role; the password must come from a Secret, never from a committed file |
 | `Resilience` | Downstream HTTP timeout, retry, and circuit breaker settings |
 | `TrustedIPs` | Trusted proxy IP configuration for forwarded headers |
 

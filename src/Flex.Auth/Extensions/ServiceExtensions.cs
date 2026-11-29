@@ -1,5 +1,6 @@
 using Flex.Domain.Entities;
 using Flex.Auth.Events;
+using Flex.Auth.Models.Users;
 using Flex.Auth.Repositories;
 using Flex.Auth.Repositories.Interfaces;
 using Flex.Auth.Services;
@@ -23,6 +24,8 @@ namespace Flex.Auth.Extensions
     {
         public static IServiceCollection AddConfigurationSettings(this IServiceCollection services, IConfiguration configuration)
         {
+            services.Configure<BootstrapAdminOptions>(configuration.GetSection(BootstrapAdminOptions.SectionName));
+
             return services;
         }
 
@@ -81,6 +84,7 @@ namespace Flex.Auth.Extensions
             services.AddScoped<ITokenService, TokenService>();
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<BootstrapAdminService>();
 
             // Password Hasher
             services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
