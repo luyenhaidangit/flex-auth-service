@@ -1,0 +1,20 @@
+name: PR
+# Test và thử build trước khi merge. Chạy mã chưa review nên không truyền secret và không phát hành.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    uses: luyenhaidangit/flex-k8s/.github/workflows/app-build.yml@main
+    with:
+      app: flex-auth-service
+      stack: dotnet
+      publish: false

@@ -1,0 +1,23 @@
+name: Release
+# Merge vào main: test, build, push image sha-<commit> rồi tự triển khai lên dev. Quy trình chung nằm ở flex-k8s.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: luyenhaidangit/flex-k8s/.github/workflows/app-build.yml@main
+    with:
+      app: flex-auth-service
+      stack: dotnet
+      publish: true
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      DEPLOY_DISPATCH_TOKEN: ${{ secrets.DEPLOY_DISPATCH_TOKEN }}

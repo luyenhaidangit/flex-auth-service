@@ -23,6 +23,14 @@ namespace Flex.Auth.Controllers
             _authService = authService;
         }
 
+        // Phiên bản image đang chạy, quy trình triển khai đọc để xác nhận bản mới. APP_VERSION do Dockerfile đặt lúc build.
+        [HttpGet("version")]
+        [AllowAnonymous]
+        public IActionResult GetVersion([FromServices] IConfiguration configuration)
+        {
+            return Ok(new { version = configuration["APP_VERSION"] ?? "unknown" });
+        }
+
         [HttpPost("login")]
         [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken ct)

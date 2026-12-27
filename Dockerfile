@@ -22,4 +22,6 @@ RUN dotnet publish "./Flex.Auth.csproj" -c $BUILD_CONFIGURATION -o /app/publish 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+ARG APP_VERSION=unknown
+ENV APP_VERSION=$APP_VERSION
 ENTRYPOINT ["dotnet", "Flex.Auth.dll"]
