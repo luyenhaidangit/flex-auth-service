@@ -112,6 +112,9 @@ public class BootstrapAdminServiceTests
         public Task<long> CreateAsync(User user, CancellationToken ct = default) =>
             throw new NotSupportedException();
 
+        public Task UpdatePasswordHashAsync(long userId, string passwordHash, CancellationToken ct = default) =>
+            throw new NotSupportedException();
+
         public Task<IEnumerable<User>> GetAllAsync(CancellationToken ct = default) =>
             throw new NotSupportedException();
     }

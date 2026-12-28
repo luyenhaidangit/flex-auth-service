@@ -25,6 +25,7 @@ namespace Flex.Auth.Extensions
         public static IServiceCollection AddConfigurationSettings(this IServiceCollection services, IConfiguration configuration)
         {
             services.Configure<BootstrapAdminOptions>(configuration.GetSection(BootstrapAdminOptions.SectionName));
+            services.Configure<ReleaseCheckOptions>(configuration.GetSection(ReleaseCheckOptions.SectionName));
 
             return services;
         }
@@ -85,6 +86,7 @@ namespace Flex.Auth.Extensions
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<BootstrapAdminService>();
+            services.AddScoped<ReleaseCheckAccountService>();
 
             // Password Hasher
             services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();

@@ -30,6 +30,17 @@ try
         Log.Error(ex, "BootstrapAdmin failed: {Message}", ex.Message);
     }
 
+    // Tài khoản kiểm tra sau triển khai; lỗi chỉ được log như trên.
+    try
+    {
+        await using var scope = app.Services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<ReleaseCheckAccountService>().EnsureAccountAsync();
+    }
+    catch (Exception ex)
+    {
+        Log.Error(ex, "ReleaseCheck failed: {Message}", ex.Message);
+    }
+
     app.Run();
 }
 

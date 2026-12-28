@@ -38,6 +38,13 @@ namespace Flex.Auth.Repositories
             return user.Id;
         }
 
+        public async Task UpdatePasswordHashAsync(long userId, string passwordHash, CancellationToken ct = default)
+        {
+            var user = await _context.Users.FirstAsync(u => u.Id == userId, ct);
+            user.PasswordHash = passwordHash;
+            await _context.SaveChangesAsync(ct);
+        }
+
         public async Task<bool> AnyInRoleAsync(string roleName, CancellationToken ct = default)
         {
             var normalizedRoleName = roleName.ToUpperInvariant();
